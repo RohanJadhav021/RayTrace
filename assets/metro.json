@@ -1,0 +1,590 @@
+{
+  "metro_system": "Pune Metro",
+  "city": "Pune, Maharashtra, India",
+  "last_verified": "2026-12",
+  "central_interchange": "District Court (Civil Court)",
+  "general_timetable_and_policies": {
+    "standard_operating_days": "Monday to Sunday (All 7 days)",
+    "lines_1_and_2_hours": {
+      "first_train": "06:00",
+      "service_end": "23:00",
+      "peak_hours": ["08:00-11:00", "16:00-20:00"],
+      "peak_frequency_minutes": 6,
+      "off_peak_frequency_minutes": 10
+    },
+    "line_3_hours": {
+      "first_train_both_ends": "06:00",
+      "last_train_from_maan": "22:30",
+      "last_train_from_district_court": "23:40",
+      "peak_hours": ["07:30-09:30", "17:00-20:00"],
+      "peak_frequency_minutes": "5.5-6",
+      "off_peak_frequency_minutes": 10
+    },
+    "schedule_change_notes": [
+      "Timetables are uniform across weekdays and weekends under standard operations.",
+      "Operating hours are extended during major festivals (e.g., Ganeshotsav) and modified on election days or maintenance blocks.",
+      "Train frequency may be dynamically adjusted by operators based on commuter demand."
+    ]
+  },
+  "lines": [
+    {
+      "line_number": 1,
+      "line_name": "Purple Line",
+      "operator": "Maharashtra Metro Rail Corporation Limited (Maha Metro)",
+      "corridor": "PCMC to Swargate",
+      "direction": "North to South",
+      "length_km": 16.59,
+      "total_stations": 14,
+      "operational_stations": 13,
+      "end_to_end_travel_time_minutes": 34,
+      "timings": {
+        "first_train": "06:00",
+        "service_ends": "23:00",
+        "peak_frequency_minutes": 6,
+        "off_peak_frequency_minutes": 10
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "station_name": "PCMC",
+          "alternate_name": "Pimpri-Chinchwad Municipal Corporation",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": ["PMPML / Rainbow BRTS"]
+        },
+        {
+          "sequence": 2,
+          "station_name": "Sant Tukaram Nagar",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Vallabhnagar ST Bus Stand (nearby)"]
+        },
+        {
+          "sequence": 3,
+          "station_name": "Bhosari",
+          "alternate_name": "Nashik Phata",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Rainbow BRTS"]
+        },
+        {
+          "sequence": 4,
+          "station_name": "Kasarwadi",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Kasarwadi Suburban Railway Station"]
+        },
+        {
+          "sequence": 5,
+          "station_name": "Phugewadi",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 6,
+          "station_name": "Dapodi",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Dapodi Suburban Railway Station"]
+        },
+        {
+          "sequence": 7,
+          "station_name": "Bopodi",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 8,
+          "station_name": "Khadki",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Khadki Suburban Railway Station"]
+        },
+        {
+          "sequence": 9,
+          "station_name": "Range Hill",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Under Final Fit-Out (Expected late Dec 2026 / Jan 2027)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 10,
+          "station_name": "Shivaji Nagar",
+          "alternate_name": null,
+          "layout": "Underground",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Shivajinagar Railway Station", "Line 3 (Pink Line - upcoming)"]
+        },
+        {
+          "sequence": 11,
+          "station_name": "District Court",
+          "alternate_name": "Civil Court",
+          "layout": "Underground",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Line 2 (Aqua Line)", "Line 3 (Pink Line)"]
+        },
+        {
+          "sequence": 12,
+          "station_name": "Kasba Peth",
+          "alternate_name": "Budhwar Peth",
+          "layout": "Underground",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 13,
+          "station_name": "Mahatma Phule Mandai",
+          "alternate_name": "Mandai",
+          "layout": "Underground",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 14,
+          "station_name": "Swargate",
+          "alternate_name": null,
+          "layout": "Underground",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": ["Swargate MSRTC & PMPML Bus Terminus"]
+        }
+      ]
+    },
+    {
+      "line_number": 2,
+      "line_name": "Aqua Line",
+      "operator": "Maharashtra Metro Rail Corporation Limited (Maha Metro)",
+      "corridor": "Vanaz to Ramwadi",
+      "direction": "West to East",
+      "length_km": 15.7,
+      "total_stations": 16,
+      "operational_stations": 16,
+      "end_to_end_travel_time_minutes": 33,
+      "timings": {
+        "first_train": "06:00",
+        "service_ends": "23:00",
+        "peak_frequency_minutes": 6,
+        "off_peak_frequency_minutes": 10
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "station_name": "Vanaz",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": ["PMPML Feeder Buses"]
+        },
+        {
+          "sequence": 2,
+          "station_name": "Anand Nagar",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 3,
+          "station_name": "Ideal Colony",
+          "alternate_name": "Paud Phata",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 4,
+          "station_name": "Nal Stop",
+          "alternate_name": "S.N.D.T. College",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 5,
+          "station_name": "Garware College",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 6,
+          "station_name": "Deccan Gymkhana",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 7,
+          "station_name": "Chhatrapati Sambhaji Udyan",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 8,
+          "station_name": "PMC",
+          "alternate_name": "Pune Municipal Corporation",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["PMC Bus Terminus"]
+        },
+        {
+          "sequence": 9,
+          "station_name": "District Court",
+          "alternate_name": "Civil Court",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Line 1 (Purple Line)", "Line 3 (Pink Line)"]
+        },
+        {
+          "sequence": 10,
+          "station_name": "Mangalwar Peth",
+          "alternate_name": "RTO Pune",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 11,
+          "station_name": "Pune Railway Station",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": ["Pune Junction Indian Railways Station"]
+        },
+        {
+          "sequence": 12,
+          "station_name": "Ruby Hall Clinic",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 13,
+          "station_name": "Bund Garden",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 14,
+          "station_name": "Yerawada",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 15,
+          "station_name": "Kalyani Nagar",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 16,
+          "station_name": "Ramwadi",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": ["Airport Feeder / PMPML Buses"]
+        }
+      ]
+    },
+    {
+      "line_number": 3,
+      "line_name": "Pink Line (Puneri Metro)",
+      "operator": "Pune IT City Metro Rail Limited (PITCMRL) / PMRDA",
+      "corridor": "Maan (Hinjawadi Phase III) to District Court",
+      "direction": "North-West to Central Pune",
+      "length_km": 23.3,
+      "total_stations": 23,
+      "operational_stations": 19,
+      "end_to_end_travel_time_minutes": 45,
+      "timings": {
+        "first_train_from_maan": "06:00",
+        "first_train_from_district_court": "06:00",
+        "last_train_from_maan": "22:30",
+        "last_train_from_district_court": "23:40",
+        "peak_frequency_minutes": "5.5-6",
+        "off_peak_frequency_minutes": 10
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "PMR 01",
+          "station_name": "Maan",
+          "alternate_name": "Megapolis Circle (Hinjawadi Phase III)",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": []
+        },
+        {
+          "sequence": 2,
+          "station_code": "PMR 02",
+          "station_name": "Maan - MIDC Circle, Phase II",
+          "alternate_name": "Quadron",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 3,
+          "station_code": "PMR 03",
+          "station_name": "Maan Bus Depot",
+          "alternate_name": "Infosys Phase II",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 4,
+          "station_code": "PMR 04",
+          "station_name": "Hinjawadi Phase II - Circle II",
+          "alternate_name": "Dohler",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 5,
+          "station_code": "PMR 05",
+          "station_name": "Hinjawadi Phase II - Circle I",
+          "alternate_name": "Wipro Phase II",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 6,
+          "station_code": "PMR 06",
+          "station_name": "Padmabhushan Chowk",
+          "alternate_name": "Pall India",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 7,
+          "station_code": "PMR 07",
+          "station_name": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk, Hinjawadi",
+          "alternate_name": "Shivaji Chowk",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 8,
+          "station_code": "PMR 08",
+          "station_name": "Hinjawadi Phase I",
+          "alternate_name": "Hinjawadi",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 9,
+          "station_code": "PMR 09",
+          "station_name": "Wakad Chowk",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 10,
+          "station_code": "PMR 10",
+          "station_name": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+          "alternate_name": "Balewadi Stadium",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 11,
+          "station_code": "PMR 11",
+          "station_name": "Mitcon Balewadi",
+          "alternate_name": "NICMAR",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 12,
+          "station_code": "PMR 12",
+          "station_name": "R K Laxman Museum Balewadi",
+          "alternate_name": "Ram Nagar",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 13,
+          "station_code": "PMR 13",
+          "station_name": "Balewadi High Street",
+          "alternate_name": "Laxmi Nagar",
+          "layout": "Elevated",
+          "status": "Operational (Opened late Nov 2026)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 14,
+          "station_code": "PMR 14",
+          "station_name": "Balewadi Phata",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational (Opened late Nov 2026)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 15,
+          "station_code": "PMR 15",
+          "station_name": "Baner Gaon",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Staged Opening (By Jan 2027)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 16,
+          "station_code": "PMR 16",
+          "station_name": "Baner Pashan Link Road",
+          "alternate_name": "Baner",
+          "layout": "Elevated",
+          "status": "Staged Opening (By Jan 2027)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 17,
+          "station_code": "PMR 17",
+          "station_name": "Aundh",
+          "alternate_name": "Krushi Anusadhan",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 18,
+          "station_code": "PMR 18",
+          "station_name": "Sakal Nagar",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 19,
+          "station_code": "PMR 19",
+          "station_name": "Savitribai Phule Pune University",
+          "alternate_name": "University Chowk",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 20,
+          "station_code": "PMR 20",
+          "station_name": "Bhosale Nagar",
+          "alternate_name": "Reserve Bank of India (RBI)",
+          "layout": "Elevated",
+          "status": "Staged Opening (By Jan 2027)",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 21,
+          "station_code": "PMR 21",
+          "station_name": "Agriculture College",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": false,
+          "interchange": []
+        },
+        {
+          "sequence": 22,
+          "station_code": "PMR 22",
+          "station_name": "Shivaji Nagar",
+          "alternate_name": null,
+          "layout": "Elevated",
+          "status": "Staged Opening (By Jan 2027)",
+          "is_terminal": false,
+          "interchange": ["Line 1 (Purple Line)", "Shivajinagar Railway Station"]
+        },
+        {
+          "sequence": 23,
+          "station_code": "PMR 23",
+          "station_name": "District Court",
+          "alternate_name": "Civil Court",
+          "layout": "Elevated",
+          "status": "Operational",
+          "is_terminal": true,
+          "interchange": ["Line 1 (Purple Line)", "Line 2 (Aqua Line)"]
+        }
+      ]
+    }
+  ]
+}
