@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dart_tool
+.metadata
+build
+docs
+outputs
+node_modules
+*.cmd
+*.pdf
+*.md
+.env
+.env.*

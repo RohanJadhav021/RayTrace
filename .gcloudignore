@@ -1,0 +1,9 @@
+.git
+.gitignore
+.dart_tool
+build
+docs
+outputs
+node_modules
+.env
+.env.*

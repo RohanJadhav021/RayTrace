@@ -1,0 +1,17 @@
+SO i gave the prompt with all inputs but forgot to add concept note pdf maybe. so now im giving what was built in other device in output section, + the updates required- you can refer to claude chat.txt also try implementing features as discussed by gemini chat in gemini live vs raytrace file. Build everything properly now ok. You have got about 30 mins. Also the app was not compiled by chatgpt alone iot just gave the source code, had to compile using gemini.
+
+check the output folder it has both the web and android version. the goal is a android app but a web app should be demoing all the main screens and core flows.
+
+The screen is minimal.
+By default the voice recognition should be on
+
+core USPS must be there ok
+1. The main screen should have inputs from camera stream and mic stream.
+2. As said in the prompts already, the invoking should happen as per the detected level of threat from mic or camera feed or location abnomaly. It should be able to do basic live feed understanding when the blind person i walking- alerting/ notifying him. Make sure this model is actually real- even if low accuracy to do the distinguishment tasks. Can try using gemini live api but mostly its not working as expected.
+3. The core UI should be in web app, also web app has an additional starting landing page that shows what this project is about.
+4. Its understandable that an android app may not have all features- because essentially this project is, 
+AI Mode in google maps + Gemini video live + accesilibility and core navigation throughout android
+
+So my plan is make UI correct, and working enough backend
+Then for example when user says something like booking tickets, or it agent understands the intent na, then the metro app opens or pmpml app opens or the maps app open. Additionally, it creates an intent that can later be captuired via tasker, but this is addition not main thing.
+

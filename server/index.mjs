@@ -14,7 +14,13 @@ const maxBytes = 750_000;
 export function createService({ apiKey, model, fetchGemini = fetch }) {
   let active = 0;
   return createServer(async (request, response) => {
-    const file = (request.url.split('?')[0].slice(1) || 'index.html');
+    const path = request.url.split('?')[0];
+    const file = (path.slice(1) || 'index.html');
+    if (request.method === 'GET' && path === '/favicon.ico') {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
     if (request.method === 'GET' && publicFiles.has(file)) {
       try {
         const bytes = await readFile(new URL('../android/app/src/main/assets/companion/'+file, import.meta.url));
@@ -31,11 +37,11 @@ export function createService({ apiKey, model, fetchGemini = fetch }) {
       response.end(JSON.stringify(data));
     }
 
-    if (request.url === '/health' && request.method === 'GET') {
+    if (path === '/health' && request.method === 'GET') {
       send(200, { ready: Boolean(apiKey) });
       return;
     }
-    if (request.url !== '/assist' || request.method !== 'POST') {
+    if (path !== '/assist' || request.method !== 'POST') {
       send(404, { error: 'Unknown request.' });
       return;
     }
@@ -125,10 +131,14 @@ export function createService({ apiKey, model, fetchGemini = fetch }) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.RAYTRACE_PORT ?? 8765);
+  const port = Number(process.env.PORT ?? process.env.RAYTRACE_PORT ?? 8765);
+  const host = process.env.HOST ?? (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL ?? 'gemini-3.5-flash';
-  createService({ apiKey, model }).listen(port, '127.0.0.1', () => {
-    console.log('RayTrace service at http://127.0.0.1:' + port + ' • Gemini ' + (apiKey ? 'configured' : 'unconfigured'));
+  const server = createService({ apiKey, model }).listen(port, host, () => {
+    console.log('RayTrace service at http://' + host + ':' + port + ' • Gemini ' + (apiKey ? 'configured' : 'unconfigured'));
   });
+  for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.on(signal, () => server.close(() => process.exit(0)));
+  }
 }

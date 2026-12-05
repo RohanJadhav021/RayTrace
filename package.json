@@ -1,0 +1,15 @@
+{
+  "name": "raytrace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-first Pune Metro and transit companion for blind and low-vision commuters.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test server/index.test.mjs",
+    "build:web": "node tools/build-web.mjs"
+  }
+}

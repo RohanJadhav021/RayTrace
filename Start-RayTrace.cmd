@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+powershell -NoProfile -Command "& { $ErrorActionPreference='Stop'; $node=(Get-Command node -ErrorAction SilentlyContinue).Source; if(-not $node){$pkg=Get-AppxPackage 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Descending | Select-Object -First 1; if($pkg){$node=Join-Path $pkg.InstallLocation 'dependencies\node\bin\node.exe'}}; if(-not $node){throw 'Install Node.js or open web-demo\index.html for the offline demo.'}; if(-not $env:GEMINI_API_KEY -and (Test-Path 'docs\llm verified api.txt')){$doc=Get-Content 'docs\llm verified api.txt' -Raw; if($doc -match 'x-goog-api-key:\s*([^\s\x22]+)'){$env:GEMINI_API_KEY=$Matches[1]}}; Write-Host 'Open http://127.0.0.1:8765 in your browser. Keep this window open.'; & $node 'server\index.mjs'; exit $LASTEXITCODE }"
+if errorlevel 1 pause

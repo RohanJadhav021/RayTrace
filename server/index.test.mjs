@@ -28,4 +28,13 @@ test('local service validates requests and returns only generated text', async (
   const result = await request({ question: 'Which line?', locale: 'mr-IN' });
   assert.equal(result.status, 200);
   assert.deepEqual(await result.json(), { text: 'Take the Aqua Line.' });
+
+  const health = await fetch(base + '/health');
+  assert.equal(health.status, 200);
+  assert.deepEqual(await health.json(), { ready: true });
+
+  const home = await fetch(base + '/');
+  assert.equal(home.status, 200);
+  assert.match(home.headers.get('content-type') ?? '', /^text\/html/);
+  assert.match(await home.text(), /RayTrace/);
 });
