@@ -1,3 +1,5 @@
+![RayTrace](banner/raytrace.jpg)
+
 # RayTrace
 
 RayTrace helps a rider plan and follow a Pune Metro trip through voice or typed commands. A route uses the bundled static baseline and manual stop confirmation. The app provides station and line context for independent verification with signs and staff.
