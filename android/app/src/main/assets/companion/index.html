@@ -1,17 +1,163 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f5"><title>RayTrace · Pune transit companion</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="./" aria-label="RayTrace home"><b aria-hidden="true">✳</b> RayTrace</a><span class="place">Pune, India <i></i></span></header>
-<main id="home"><section class="hero"><div class="intro"><span class="eyebrow"><i></i> VOICE-FIRST TRANSIT</span><h1>Your journey,<br><em>in focus.</em></h1><p>A travelling companion for blind and low-vision commuters. Plan a Pune Metro ride, listen for your stop, or check a bus number with your camera.</p><button id="enter">Open companion <span>↗</span></button><button class="quiet" id="tour">Explore the demo <span>→</span></button></div>
-<div class="atlas" role="img" aria-label="Illustration of the Pune Metro interchange at District Court"><span>PUNE METRO / SCHEMATIC</span><canvas id="map" width="780" height="720"></canvas><small>District Court interchange</small></div></section>
-<section class="features"><article><b>01 / LISTEN</b><h2>Speak your route</h2><p>Choose your stations by voice and ask how many stops remain.</p></article><article><b>02 / LOOK</b><h2>Read the display</h2><p>Watch for your bus number with an on-device digit reader.</p></article><article><b>03 / RIDE</b><h2>Keep your place</h2><p>Hear your interchange and destination as your journey progresses.</p></article></section></main>
-<main id="app" hidden><div class="sessionHead"><div><span class="eyebrow">RAYTRACE / COMPANION</span><h1>Journey studio</h1></div><button id="exit" class="outline">End session</button></div>
-<section class="workspace"><div class="console"><div class="row"><span class="eyebrow">VOICE ASSISTANT</span><select aria-label="Speech language" id="lang"><option value="en-IN">English</option><option value="mr-IN">मराठी</option><option value="hi-IN">हिन्दी</option></select></div>
-<h2 id="state">Ready</h2><div id="reply" role="status">Say where you would like to go.</div><small id="heard"></small>
-<div class="row wrap"><button id="mic">Enable voice</button><button class="outline" id="repeat">Repeat</button></div>
-<form id="cmd"><input id="words" aria-label="Type a voice command" placeholder="From Vanaz to Swargate"><button aria-label="Send command">↑</button></form>
-<small id="voiceInfo"></small></div>
-<div class="route panel"><span class="eyebrow">PUNE METRO</span><h2>Your journey</h2><div class="pair"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div><button id="plan" class="outline">Preview route</button><div id="itinerary"></div><button id="travel" hidden></button></div>
-<div class="panel"><span class="eyebrow">CAMERA & MICROPHONE</span><h2>Surroundings</h2><video id="video" autoplay playsinline muted hidden></video><div id="cameraNote">Camera is off.</div><div class="row wrap"><button id="camera" class="outline">Enable camera</button><button id="sample" class="outline">Test a display</button></div><label>Watch for bus number<input id="target" inputmode="numeric" maxlength="4" placeholder="e.g. 11"></label><canvas id="sampleImage" width="320" height="180" hidden aria-label="Generated test display"></canvas><div class="row wrap"><button id="read" class="outline">Read display</button><button id="describe" class="outline">Ask Gemini about image</button></div><small>Gemini receives one frame only when you select it. Local readings can be wrong. Confirm the vehicle before boarding.</small><small id="sound"></small></div>
-<div class="panel"><span class="eyebrow">JOURNEY TOOLS</span><h2>Travel actions</h2><div class="tools"><button id="maps" class="outline">Open Maps ↗</button><button id="ticket" class="outline">Metro tickets ↗</button><button id="bus" class="outline">PMPML services ↗</button><button id="gps" class="outline">Enable location cues</button><button id="native" class="outline" hidden>Android station reminders</button></div><small id="gpsNote">Location cues monitor foreground GPS quality. Journey progress can be demonstrated manually.</small><details id="pipeline"><summary>Event history</summary><ol id="events"></ol></details></div></section></main><footer>✳ &nbsp; RayTrace <span>Pune transit companion</span></footer>
-<script src="engine.js"></script><script src="vision.js"></script><script src="app.js"></script><script src="sensors.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#155544">
+  <title>RayTrace · Pune transit companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="device-stage">
+    <div class="phone-frame" role="region" aria-label="RayTrace Android mobile application">
+      <div class="phone-notch" aria-hidden="true"><span></span></div>
+      <div class="status-bar" aria-hidden="true">
+        <span class="sb-time" id="sbTime">12:00</span>
+        <span class="sb-icons">5G · ▮▮▮</span>
+      </div>
 
+      <div class="phone-screen" id="phoneScreen">
+        <header>
+          <a class="brand" href="./" aria-label="RayTrace home"><b aria-hidden="true">✳</b> RayTrace</a>
+          <span class="place">Pune, IN <i></i></span>
+        </header>
+
+        <main id="home">
+          <section class="hero">
+            <span class="eyebrow"><i></i> ANDROID VOICE COMPANION</span>
+            <h1>Your journey,<br><em>in focus.</em></h1>
+            <p>A voice-first companion for blind and low-vision commuters in Pune. Speak your destination, monitor surroundings, and hear live transit cues.</p>
+            <button id="enter" class="primary-cta">Open companion <span>↗</span></button>
+          </section>
+
+          <section class="atlas" aria-label="Live map of District Court and Pune Metro">
+            <div class="atlas-head">
+              <span>DISTRICT COURT · PUNE METRO</span>
+              <small>Live map</small>
+            </div>
+            <iframe
+              id="homeMap"
+              title="Google Map of District Court Metro Station and Pune Metro area"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=District+Court+Metro+Station+Pune&t=&z=14&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+          </section>
+
+          <section class="features" aria-label="Core capabilities">
+            <article><b>01 · LISTEN</b><h2>Voice-first routing</h2><p>Automatically listens and maps your spoken origin and destination.</p></article>
+            <article><b>02 · SENSE</b><h2>Surroundings alert</h2><p>Detects crowds, movement ahead, and sudden sounds around you.</p></article>
+            <article><b>03 · GUIDE</b><h2>Live location cues</h2><p>Tracks your position on the map and speaks actionable next steps.</p></article>
+          </section>
+        </main>
+
+        <main id="app" hidden>
+          <div class="sessionHead">
+            <div>
+              <span class="eyebrow">RAYTRACE / LIVE</span>
+              <h1>Journey studio</h1>
+            </div>
+            <button id="exit" class="outline small-btn">End</button>
+          </div>
+
+          <section class="workspace">
+            <div class="console" id="voiceCard">
+              <div class="row">
+                <span class="eyebrow"><span class="pulse-dot" id="listenDot" aria-hidden="true"></span> VOICE ASSISTANT</span>
+                <select aria-label="Speech language" id="lang">
+                  <option value="en-IN">English</option>
+                  <option value="mr-IN">मराठी</option>
+                  <option value="hi-IN">हिन्दी</option>
+                </select>
+              </div>
+              <h2 id="state">Ready</h2>
+              <div id="reply" role="status" aria-live="polite">Starting voice session...</div>
+              <small id="heard"></small>
+              <div class="row wrap">
+                <button id="mic">Pause voice</button>
+                <button class="outline" id="repeat">Repeat</button>
+              </div>
+              <form id="cmd">
+                <input id="words" aria-label="Type a voice command" placeholder="Say: From Vanaz to Swargate">
+                <button aria-label="Send command">↑</button>
+              </form>
+              <small id="voiceInfo"></small>
+            </div>
+
+            <div class="panel" id="surroundingsCard">
+              <div class="row">
+                <span class="eyebrow">SURROUNDINGS</span>
+                <span class="badge" id="crowdBadge">Idle</span>
+              </div>
+              <h2>Camera &amp; Audio</h2>
+              <video id="video" autoplay playsinline muted hidden></video>
+              <div id="cameraNote">Starting camera check...</div>
+              <div class="row wrap">
+                <button id="camera" class="outline">Pause camera</button>
+                <button id="describe" class="outline">Describe scene</button>
+              </div>
+              <small id="sound"></small>
+            </div>
+
+            <div class="route panel" id="journeyCard">
+              <div class="row">
+                <span class="eyebrow">YOUR JOURNEY</span>
+                <span class="badge" id="journeyBadge">Listening</span>
+              </div>
+              <h2 id="journeyTitle">Where to?</h2>
+              <div id="itinerary">
+                <p class="muted-note">Speak your starting station and destination when prompted.</p>
+              </div>
+              <button id="travel" class="full-btn" hidden></button>
+              <div id="liveMapBox" class="live-map-box" hidden>
+                <div class="row">
+                  <span class="eyebrow">CURRENT LOCATION</span>
+                  <small id="gpsAccuracy"></small>
+                </div>
+                <iframe id="liveMap" title="Your current location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+              <small id="gpsNote">Requesting location cues for nearby station guidance.</small>
+              <details id="manualRoute">
+                <summary>Pick stations manually</summary>
+                <div class="pair">
+                  <label>From<select id="from"></select></label>
+                  <label>To<select id="to"></select></label>
+                </div>
+                <button id="plan" class="outline full-btn">Plan route</button>
+              </details>
+            </div>
+
+            <section class="actions-strip panel" aria-label="Travel actions">
+              <span class="eyebrow">TRAVEL ACTIONS</span>
+              <div class="action-grid">
+                <button id="maps" class="action-card outline"><i>🗺️</i><span>Maps</span></button>
+                <button id="ticket" class="action-card outline"><i>🎫</i><span>Tickets</span></button>
+                <button id="bus" class="action-card outline"><i>🚌</i><span>PMPML</span></button>
+                <button id="gps" class="action-card outline"><i>📍</i><span>Location</span></button>
+                <button id="native" class="action-card outline" hidden><i>🔔</i><span>Reminders</span></button>
+              </div>
+              <details id="pipeline">
+                <summary>Activity log</summary>
+                <ol id="events"></ol>
+              </details>
+            </section>
+          </section>
+        </main>
+
+        <footer>
+          <span>✳ RayTrace</span>
+          <span>Mobile Transit Companion</span>
+        </footer>
+      </div>
+
+      <div class="phone-nav" aria-hidden="true"><span></span></div>
+    </div>
+    <p class="desktop-note">Mobile-first Android companion view</p>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="vision.js"></script>
+  <script src="app.js"></script>
+  <script src="sensors.js"></script>
+</body>
+</html>
